@@ -10,7 +10,7 @@ S02 und S13 (Handy-Displays) werden immer als exakte Grafik gerendert.
 Ton: audio/mix/final_mix.wav (aus build_audio.py)
 
 Aufruf:
-  python3 tools/build_video.py                  -> video/teil1.mp4
+  python3 tools/build_video.py                  -> video/teil1_vorschau.mp4 bzw. teil1_final.mp4
   python3 tools/build_video.py --untertitel     -> zusätzlich eingebrannte Untertitel
 """
 import argparse

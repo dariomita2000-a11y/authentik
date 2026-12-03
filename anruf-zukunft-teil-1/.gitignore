@@ -1,5 +1,4 @@
 __pycache__/
 # Master-Renderings sind > 100 MB (GitHub-Limit) – ins Repo kommt nur die *_web.mp4
-video/teil1_vorschau.mp4
-video/teil1_final.mp4
-video/teil1_final_untertitel.mp4
+video/*.mp4
+!video/*_web.mp4
