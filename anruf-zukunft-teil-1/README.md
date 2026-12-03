@@ -25,7 +25,7 @@ Alles liegt verdrahtet in einem ElevenLabs-Flow:
 
 1. **Startbilder** SF03–SF12 und SF14 ausführen (gpt-image-2, 9:16, je ~1.250 Credits).
    Sie sind alle mit „REF A – Hauptfigur“ verbunden, damit Gesicht, Haare und Shirt gleich bleiben.
-   SF02/SF13 (Handy-Displays) werden nicht gebraucht – die Displays baut das Skript selbst.
+   SF02/SF13 (Handy-Displays, im Flow mit „NICHT AUSFÜHREN“ markiert) werden nicht gebraucht – die Displays baut das Skript selbst.
    SF02 wurde vom ElevenLabs-Filter blockiert, wahrscheinlich wegen der Telefonnummer im Prompt.
 2. **Videoclips** V01–V14 ausführen (Kling 3.0 Pro, 1080p, 9:16, ohne KI-Ton, je ~3.300 Credits pro 5 s).
    Jeder Clip hängt schon an seinem Startbild.
