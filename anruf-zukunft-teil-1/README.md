@@ -10,24 +10,33 @@ Mystery-Thriller-Short · 9:16 · 1080×1920 · 30 fps · **58,9 s** · Deutsch
 | Soundeffekte (keine Musik) | ✅ fertig – `audio/mix/sfx/` |
 | Kompletter Ton-Mix, −14 LUFS | ✅ fertig – `audio/mix/final_mix.wav` (+ Stems Stimmen / SFX) |
 | Handy-Displays (S02, S13) | ✅ fertig – exakt gesetzte Grafiken (`tools/phone_ui.py`) |
-| Referenzbild Hauptfigur + Startbild S01 | ✅ fertig – `images/` |
-| Vorschau-Video mit finalem Ton | ✅ `video/teil1_vorschau.mp4` |
-| 12 KI-Videoclips + 3× Lip-Sync | ⏸ **vorbereitet, aber nicht generiert** – das ElevenLabs-Guthaben ist aufgebraucht (Limit 158.855 Credits, Rest 196) |
+| Startbilder SF01–SF14 (gpt-image-2) | ✅ fertig – `images/startframes/` |
+| 12 KI-Videoclips (Kling 3 Pro, 1080p) | ✅ fertig – `clips/` |
+| Lip-Sync S03, S05, S07 (Sync 3) | ✅ fertig – Ton/Lippen-Versatz 0 ms gemessen |
+| Finales Video | ✅ `video/teil1_final.mp4` (Master, nicht im Repo, > 100 MB) · `video/teil1_final_web.mp4` |
 
-Die Vorschau hat schon den **endgültigen Ton und Schnitt**. Wo noch KI-Clips fehlen, laufen
-langsame Kamerafahrten über die Referenzbilder; unten links steht dann klein „VORSCHAU · Sxx“.
-Sobald die Clips da sind, ersetzt das Skript sie automatisch, und der Hinweis verschwindet.
+Verbrauch für Bilder, Clips und Lip-Sync: rund 39.000 ElevenLabs-Credits
+(11 Startbilder je ~615, 12 Clips ~22.500, Lip-Sync ~10.200).
 
-## Fertigstellen (sobald wieder Credits da sind)
+### Korrekturen nach der Generierung
+
+- **S01 – Wecker:** Kling ließ die LED-Anzeige während der Kamerafahrt von 02:13 auf 02:15 springen.
+  `tools/fix_clock.py` verfolgt die Anzeige Bild für Bild und setzt die korrekte Anzeige 02:13
+  aus dem ersten Bild ein (`clips/roh/V01.mp4` → `clips/S01.mp4`).
+- **S11 – Schuhe:** Im Clip trägt er ab der Mitte helle Schuhe, er ist aber barfuß. Der Boden
+  im Flur wird deshalb in `build_video.py` in den Schatten gelegt (`FLOOR_SHADE`), die Füße sind nicht zu sehen.
+- Die unbearbeiteten Kling-Clips für die Lip-Sync-Einstellungen liegen in `clips/roh/` (V03, V05, V07).
+
+## Neu erzeugen / ändern
 
 Alles liegt verdrahtet in einem ElevenLabs-Flow:
 **https://elevenlabs.io/app/flows/1Y4CHvsiHAEF88xDlsRI**
 
-1. **Startbilder** SF03–SF12 und SF14 ausführen (gpt-image-2, 9:16, je ~1.250 Credits).
+1. **Startbilder** SF03–SF12 und SF14 ausführen (gpt-image-2, 9:16, **1 Variante** je ~615 Credits; Standard wären 4 Varianten).
    Sie sind alle mit „REF A – Hauptfigur“ verbunden, damit Gesicht, Haare und Shirt gleich bleiben.
    SF02/SF13 (Handy-Displays, im Flow mit „NICHT AUSFÜHREN“ markiert) werden nicht gebraucht – die Displays baut das Skript selbst.
    SF02 wurde vom ElevenLabs-Filter blockiert, wahrscheinlich wegen der Telefonnummer im Prompt.
-2. **Videoclips** V01–V14 ausführen (Kling 3.0 Pro, 1080p, 9:16, ohne KI-Ton, je ~3.300 Credits pro 5 s).
+2. **Videoclips** V01–V14 ausführen (Kling 3.0 Pro, 1080p, 9:16, ohne KI-Ton; ~1.630 Credits pro 5 s, Clips über 6 s deutlich teurer).
    Jeder Clip hängt schon an seinem Startbild.
 3. **Lip-Sync** LS03, LS05, LS07 ausführen (Sync 3). Sie verbinden V03/V05/V07 mit den gewählten ElevenLabs-Takes.
 4. Ergebnisse herunterladen und benennen:
@@ -50,7 +59,6 @@ Alles liegt verdrahtet in einem ElevenLabs-Flow:
    Den Ton ändern: `python3 tools/build_audio.py` (danach neu rendern).
    Benötigt: Python 3 mit numpy + Pillow, ffmpeg (mit rubberband).
 
-Geschätzter Restbedarf: ~13.000 Credits Startbilder + ~36.000 Video + Lip-Sync ≈ **55.000–65.000 Credits**.
 
 > Der KI-Ton der Videomodelle ist abgeschaltet (`generate_audio: false`) und wird beim Schnitt ohnehin
 > verworfen. Zu hören sind nur die ElevenLabs-Stimmen und die Soundeffekte, keine Musik.
@@ -115,9 +123,9 @@ audio/voices/        gewählte ElevenLabs-Takes (01–10)
 audio/voice_takes/   alle Takes (je 2 pro Zeile), benannt nach Generation-ID
 audio/mix/           final_mix.wav, stem_stimmen.wav, stem_sfx.wav, sfx/*.wav
 images/ref/          Referenzbilder der Hauptfigur (A = gewählt)
-images/startframes/  Startbilder der Einstellungen (bisher SF01)
-clips/               hier die fertigen KI-Clips als SXX.mp4 ablegen
-tools/               timeline.py · build_audio.py · build_video.py · phone_ui.py
+images/startframes/  Startbilder der Einstellungen
+clips/               fertige KI-Clips S01–S14 (roh/: unbearbeitete Originale)
+tools/               timeline.py · build_audio.py · build_video.py · phone_ui.py · fix_clock.py
 video/               gerenderte Videos
 untertitel.srt       Untertitel (Deutsch)
 ```

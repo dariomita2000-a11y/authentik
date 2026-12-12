@@ -111,6 +111,8 @@ class ClipReader:
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 _r = np.sqrt(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H / 2) / (H * 0.62)) ** 2)
 VIGNETTE = np.clip(1 - 0.55 * _r ** 2.2, 0.25, 1)[..., None]
+_fy = np.clip((yy[:, :1] / H - 0.64) / 0.15, 0, 1)
+FLOOR_SHADE = (1 - 0.98 * _fy * _fy * (3 - 2 * _fy))[..., None].astype(np.float32)
 GRAIN = [rng.standard_normal((H // 2, W // 2)).astype(np.float32) for _ in range(12)]
 
 
@@ -342,6 +344,8 @@ def main():
         if sid == "S14":
             vig = 0.5 * ease(u)  # Dunkelheit kriecht von den Rändern herein
         frame = grade(np.asarray(img), t, vig)
+        if sid == "S11":  # Boden im Schatten: das Videomodell hat ihm Schuhe angezogen – er ist barfuß
+            frame = (frame * FLOOR_SHADE).astype(np.uint8)
         img = Image.fromarray(frame)
         if kind in ("still", "start") and sid not in ("S02", "S13"):
             img = placeholder_label(img, sid)
