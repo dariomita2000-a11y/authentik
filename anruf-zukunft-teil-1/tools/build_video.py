@@ -254,6 +254,10 @@ PH_BG = {}
 
 
 # ----------------------------------------------------------------------------- Hauptschleife
+# AAC erzeugt sonst ~2 dB Überschwinger über dem True Peak des Mixes (−1,4 dBTP -> +0,5 dBTP)
+AUDIO_LIMIT = "aresample=48000,alimiter=limit=0.78:attack=2:release=60:level=disabled"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--untertitel", action="store_true")
@@ -285,7 +289,7 @@ def main():
     enc = subprocess.Popen(
         ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
          "-i", audio, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p",
-         "-profile:v", "high", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart", "-t", f"{TOTAL}", out],
+         "-profile:v", "high", "-af", AUDIO_LIMIT, "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart", "-t", f"{TOTAL}", out],
         stdin=subprocess.PIPE,
     )
 
